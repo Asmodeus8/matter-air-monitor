@@ -5,6 +5,10 @@
 
 #include "pms5003.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef enum { PMS_SLEEPING, PMS_WARMING, PMS_SAMPLING } pms_phase_t;
 typedef enum { PMS_ACT_NONE, PMS_ACT_WAKE, PMS_ACT_SLEEP, PMS_ACT_READ } pms_act_t;
 typedef enum { PMS_RESULT_NONE, PMS_RESULT_OK, PMS_RESULT_FAULT } pms_result_t;
@@ -32,3 +36,7 @@ void pms_sched_init(pms_sched_t *s, uint32_t period_ms, bool continuous, uint32_
 pms_act_t pms_sched_tick(pms_sched_t *s, uint32_t now_ms);
 void pms_sched_sample(pms_sched_t *s, const pms_sample_t *p, uint32_t now_ms);
 pms_result_t pms_sched_take(pms_sched_t *s, float *pm1, float *pm25, float *pm10);
+
+#ifdef __cplusplus
+}
+#endif

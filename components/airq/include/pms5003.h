@@ -4,6 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define PMS_FRAME_LEN 32
 #define PMS_CMD_LEN 7
 
@@ -30,3 +34,7 @@ size_t pms_command(uint8_t cmd, uint16_t data, uint8_t out[PMS_CMD_LEN]);
 int pms_parse(const uint8_t f[PMS_FRAME_LEN], pms_sample_t *out);
 void pms_rx_reset(pms_rx_t *rx);
 bool pms_rx_push(pms_rx_t *rx, uint8_t byte, pms_sample_t *out);
+
+#ifdef __cplusplus
+}
+#endif

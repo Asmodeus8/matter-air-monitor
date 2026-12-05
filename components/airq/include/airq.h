@@ -3,6 +3,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef enum {
     AQ_UNKNOWN = 0,
     AQ_GOOD = 1,
@@ -45,3 +49,7 @@ typedef struct {
 } median3_t;
 
 float median3_push(median3_t *m, float value);
+
+#ifdef __cplusplus
+}
+#endif

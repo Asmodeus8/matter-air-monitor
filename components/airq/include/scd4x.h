@@ -4,6 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define SCD4X_ADDR 0x62
 
 enum {
@@ -36,3 +40,7 @@ uint16_t scd4x_temp_offset_word(float offset_c);
 int scd4x_words(const uint8_t *in, size_t n, uint16_t *words, size_t max_words);
 bool scd4x_data_ready(uint16_t status);
 int scd4x_parse_measurement(const uint8_t in[9], scd4x_sample_t *out);
+
+#ifdef __cplusplus
+}
+#endif
