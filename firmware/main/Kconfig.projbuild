@@ -16,6 +16,10 @@ menu "Air monitor"
         int "GPIO from PMS5003 TX"
         default 5
 
+    config AM_BUTTON_GPIO
+        int "Factory reset button GPIO"
+        default 9
+
     config AM_LED_GPIO
         int "WS2812 status LED GPIO"
         default 8

@@ -2,7 +2,7 @@
 
 #include <app/server/CommissioningWindowManager.h>
 #include <app/server/Server.h>
-#include <bsp/esp-bsp.h>
+#include <button_gpio.h>
 #include <esp_err.h>
 #include <esp_log.h>
 #include <esp_matter.h>
@@ -12,6 +12,7 @@
 #include <app_openthread_config.h>
 #include <app_reset.h>
 #include <common_macros.h>
+#include <iot_button.h>
 
 #include "airq.h"
 #include "sensors.h"
@@ -223,8 +224,13 @@ static esp_err_t app_attribute_update_cb(attribute::callback_type_t type, uint16
 
 static esp_err_t factory_reset_button_register()
 {
-    button_handle_t button;
-    esp_err_t err = bsp_iot_button_create(&button, nullptr, BSP_BUTTON_NUM);
+    button_config_t config = {};
+    config.long_press_time = 5000;
+    button_gpio_config_t gpio_config = {};
+    gpio_config.gpio_num = CONFIG_AM_BUTTON_GPIO;
+    gpio_config.active_level = 0;
+    button_handle_t button = nullptr;
+    esp_err_t err = iot_button_new_gpio_device(&config, &gpio_config, &button);
     VerifyOrReturnError(err == ESP_OK, err);
     return app_reset_button_register(button);
 }
