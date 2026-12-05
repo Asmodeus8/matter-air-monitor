@@ -25,7 +25,7 @@ using namespace chip::app::Clusters;
 
 namespace co2 = cluster::carbon_dioxide_concentration_measurement;
 namespace pm1 = cluster::pm1_concentration_measurement;
-namespace pm25 = cluster::pm2_5_concentration_measurement;
+namespace pm25 = cluster::pm25_concentration_measurement;
 namespace pm10 = cluster::pm10_concentration_measurement;
 
 static constexpr uint32_t kMeasuredValue = CarbonDioxideConcentrationMeasurement::Attributes::MeasuredValue::Id;
@@ -141,8 +141,8 @@ static void describe_concentration(cluster_t *cluster, uint8_t unit, float max)
 
 static void build_endpoint(node_t *node)
 {
-    air_quality_sensor::config_t aq_config;
-    endpoint_t *ep = air_quality_sensor::create(node, &aq_config, ENDPOINT_FLAG_NONE, nullptr);
+    endpoint::air_quality_sensor::config_t aq_config;
+    endpoint_t *ep = endpoint::air_quality_sensor::create(node, &aq_config, ENDPOINT_FLAG_NONE, nullptr);
     ABORT_APP_ON_FAILURE(ep != nullptr, ESP_LOGE(TAG, "Failed to create air quality endpoint"));
     s_ep = endpoint::get_id(ep);
 
