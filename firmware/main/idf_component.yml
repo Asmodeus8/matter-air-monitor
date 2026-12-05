@@ -1,0 +1,5 @@
+dependencies:
+  esp_bsp_generic:
+    version: "^3"
+  espressif/led_strip:
+    version: "^3"

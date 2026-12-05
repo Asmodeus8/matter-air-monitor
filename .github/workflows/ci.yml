@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C test/unit test
+
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r sim/requirements.txt
+      - run: make -C test/unit lib
+      - run: pytest -v test/sim
+      - run: python tools/plot_day.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulated-day
+          path: docs/simulated-day.png
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        transport: [wifi, thread]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space for the Matter SDK image
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker image prune -af >/dev/null
+          df -h /
+      - name: Build
+        run: |
+          defaults="sdkconfig.defaults"
+          if [ "${{ matrix.transport }}" = thread ]; then defaults="sdkconfig.defaults;sdkconfig.defaults.thread"; fi
+          docker run --rm -v "$PWD:/p" -w /p/firmware espressif/esp-matter:release-v1.6.1_idf_v6.0.2 \
+            bash -c ". \$IDF_PATH/export.sh >/dev/null && idf.py -B build -DSDKCONFIG_DEFAULTS=\"$defaults\" build && idf.py -B build size"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: air-monitor-esp32c6-${{ matrix.transport }}
+          path: |
+            firmware/build/air-monitor.bin
+            firmware/build/bootloader/bootloader.bin
+            firmware/build/partition_table/partition-table.bin
+            firmware/build/flasher_args.json
