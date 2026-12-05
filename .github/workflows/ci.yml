@@ -45,7 +45,7 @@ jobs:
           defaults="sdkconfig.defaults"
           if [ "${{ matrix.transport }}" = thread ]; then defaults="sdkconfig.defaults;sdkconfig.defaults.thread"; fi
           docker run --rm -v "$PWD:/p" -w /p/firmware espressif/esp-matter:release-v1.6.1_idf_v6.0.2 \
-            bash -c ". \$IDF_PATH/export.sh >/dev/null && idf.py -B build -DSDKCONFIG_DEFAULTS=\"$defaults\" build && idf.py -B build size"
+            bash -c ". \$IDF_PATH/export.sh >/dev/null && cd /p/firmware && idf.py -B build -DSDKCONFIG_DEFAULTS=\"$defaults\" build && idf.py -B build size"
       - uses: actions/upload-artifact@v4
         with:
           name: air-monitor-esp32c6-${{ matrix.transport }}
